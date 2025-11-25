@@ -27,6 +27,13 @@ class FormGroup extends HTMLElement {
             part="error-message">
       </span>
     `
+
+    // bind event handlers since were applying them
+    // to an external element and need the `this`
+    // context to refer to this class
+    this.#handleInvalid = this.#handleInvalid.bind(this);
+    this.#handleInput = this.#handleInput.bind(this);
+    this.#handleBlur = this.#handleBlur.bind(this);
   }
 
   #handleInvalid(e) {
@@ -52,13 +59,13 @@ class FormGroup extends HTMLElement {
 
     if(this.#input) {
       // turn off the browser validation popup
-      this.#input.addEventListener('invalid', this.#handleInvalid.bind(this))
+      this.#input.addEventListener('invalid', this.#handleInvalid)
       
       // hide error messages while user is typing
-      this.#input.addEventListener('input', this.#handleInput.bind(this))
+      this.#input.addEventListener('input', this.#handleInput)
       
       // validate and show error messages when a user leaves a field
-      this.#input.addEventListener('blur', this.#handleBlur.bind(this))
+      this.#input.addEventListener('blur', this.#handleBlur)
     }
   }
 
